@@ -11,6 +11,15 @@ npm run dev
 
 Open `http://127.0.0.1:4173/`.
 
+## Run with Docker
+
+```bash
+docker build -t segment-audio-player .
+docker run --rm -p 4173:80 segment-audio-player
+```
+
+Open `http://127.0.0.1:4173/`.
+
 ## URL parameters
 
 - `audioId`: resolves through [`audio/manifest.json`](./audio/manifest.json)
