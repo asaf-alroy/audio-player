@@ -1,24 +1,25 @@
 # Segment Audio Player
 
-Static demo for loading local audio fixtures by `audioId`, rendering the real waveform, and overlaying diarization-style segments from the URL.
+Minimal Streamlit wrapper around `audix`: resolve a local fixture by `audioId`, decode it with `librosa`, and overlay the `segments` ranges as highlighted regions.
 
 ## Run locally
 
 ```bash
-npm install
-npm run dev
+python -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirements.txt
+.venv\Scripts\python.exe -m streamlit run app.py
 ```
 
-Open `http://127.0.0.1:4173/`.
+Open `http://127.0.0.1:8501/`.
 
 ## Run with Docker
 
 ```bash
 docker build -t segment-audio-player .
-docker run --rm -p 4173:80 segment-audio-player
+docker run --rm -p 8501:8501 segment-audio-player
 ```
 
-Open `http://127.0.0.1:4173/`.
+Open `http://127.0.0.1:8501/`.
 
 ## URL parameters
 
@@ -27,15 +28,6 @@ Open `http://127.0.0.1:4173/`.
 
 Example:
 
-`http://127.0.0.1:4173/?audioId=session-12s&segments=0.5-1.4,2.2-4.0,10.4-15.0`
+`http://127.0.0.1:8501/?audioId=session-12s&segments=0.5-1.4,2.2-4.0,10.4-15.0`
 
-## Project layout
-
-- `index.html`, `styles.css`, `script.js`: app shell and player logic
-- `audio/`: local demo files plus the manifest
-- `docs/reference-images/`: saved visual references from earlier iterations
-
-## Notes
-
-- Audio files are local fixtures, not database-backed assets.
-- Waveforms are rendered from the real loaded audio via `wavesurfer.js`.
+The app intentionally renders only the player component.

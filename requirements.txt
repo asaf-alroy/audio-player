@@ -1,0 +1,3 @@
+streamlit==1.50.0
+librosa==0.11.0
+streamlit-advanced-audio==0.1.2
