@@ -1,0 +1,19 @@
+{
+  "audios": [
+    {
+      "id": "session-3s",
+      "label": "3-second synth melody",
+      "src": "./audio/session-3s.wav"
+    },
+    {
+      "id": "session-6s",
+      "label": "6-second synth melody",
+      "src": "./audio/session-6s.wav"
+    },
+    {
+      "id": "session-12s",
+      "label": "12-second flute and drum ensemble",
+      "src": "./audio/session-12s.wav"
+    }
+  ]
+}

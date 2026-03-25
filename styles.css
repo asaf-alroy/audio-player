@@ -1,0 +1,268 @@
+:root {
+  --page: #f3efe8;
+  --surface: #fdfbf7;
+  --surface-strong: #f8f3eb;
+  --border: #d7d0c6;
+  --text: #2f241d;
+  --muted: #6c6057;
+  --wave-idle: #8e837b;
+  --wave-active: #241d19;
+  --cursor: #8b3a16;
+  --segment-highlight: rgba(205, 150, 126, 0.56);
+  --shadow: 0 8px 18px rgba(66, 43, 27, 0.08);
+  --error-bg: #f2ddd1;
+  --error-border: #d3a88f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font-family: "Aptos", "Candara", sans-serif;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+.app-shell {
+  width: 100%;
+  min-height: 100vh;
+  padding: 32px 20px;
+}
+
+.player {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  padding: 20px;
+}
+
+.play-toggle {
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid #3f342b;
+  border-radius: 8px;
+  background: #2f241d;
+  color: #f7efe6;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background-color 140ms ease, border-color 140ms ease,
+    color 140ms ease;
+}
+
+.play-toggle:hover,
+.play-toggle:focus-visible {
+  background: #201914;
+  border-color: #201914;
+}
+
+.play-toggle:disabled {
+  background: #847973;
+  border-color: #847973;
+  cursor: not-allowed;
+}
+
+.play-toggle:focus-visible,
+.waveform-shell:focus-visible {
+  outline: 2px solid rgba(139, 58, 22, 0.35);
+  outline-offset: 2px;
+}
+
+.play-toggle__icon {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
+.play-toggle__shape {
+  position: absolute;
+  inset: 0;
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+  transition: opacity 140ms ease, transform 140ms ease;
+}
+
+.play-toggle__shape--play {
+  transform-origin: 50% 50%;
+}
+
+.play-toggle[data-state="play"] .play-toggle__shape--play {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.play-toggle[data-state="play"] .play-toggle__shape--pause {
+  opacity: 0;
+  transform: scale(0.72);
+}
+
+.play-toggle[data-state="pause"] .play-toggle__shape--play {
+  opacity: 0;
+  transform: scale(0.72);
+}
+
+.play-toggle[data-state="pause"] .play-toggle__shape--pause {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.track-name,
+.track-id,
+.time-readout {
+  margin: 0;
+}
+
+.player-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.track-block {
+  min-width: 0;
+}
+
+.track-name {
+  font-size: 0.98rem;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.track-id {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.time-readout {
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.waveform-shell {
+  position: relative;
+  padding: 14px;
+  background: var(--surface-strong);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  min-height: 236px;
+}
+
+.waveform {
+  width: 100%;
+  min-height: 206px;
+}
+
+.waveform-overlay {
+  position: absolute;
+  inset: 14px;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(248, 243, 235, 0.92);
+  border: 1px solid rgba(63, 52, 43, 0.08);
+  border-radius: 6px;
+  color: var(--muted);
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.waveform-shell[data-state="ready"] .waveform-overlay {
+  display: none;
+}
+
+.waveform-shell[data-state="error"] .waveform-overlay {
+  display: grid;
+  background: var(--error-bg);
+  border-color: var(--error-border);
+  color: #6f2f12;
+}
+
+#waveform ::part(region) {
+  border-radius: 2px;
+}
+
+.player-transport {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 16px;
+  align-items: center;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.player-status {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.93rem;
+  line-height: 1.4;
+}
+
+.player-status.is-error {
+  color: #7f3314;
+}
+
+@media (max-width: 720px) {
+  .player {
+    padding: 16px;
+  }
+
+  .player-header {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .player-transport {
+    grid-template-columns: auto 1fr;
+    gap: 12px;
+  }
+
+  .play-toggle {
+    width: 42px;
+    min-width: 42px;
+    height: 42px;
+  }
+
+  .waveform-shell {
+    padding: 10px;
+    min-height: 214px;
+  }
+
+  .waveform {
+    min-height: 184px;
+  }
+
+  .waveform-overlay {
+    inset: 10px;
+  }
+}
