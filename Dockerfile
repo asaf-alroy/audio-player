@@ -1,23 +1,21 @@
-FROM node:22-alpine AS deps
+FROM python:3.9-slim
 
 WORKDIR /app
 
-COPY package.json package-lock.json ./
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    STREAMLIT_SERVER_HEADLESS=true \
+    STREAMLIT_BROWSER_GATHER_USAGE_STATS=false
 
-RUN npm ci --omit=dev
+COPY requirements.txt ./
 
-FROM nginx:1.29-alpine
+RUN pip install -r requirements.txt
 
-WORKDIR /usr/share/nginx/html
-
-RUN rm -rf ./*
-
-COPY index.html ./
-COPY styles.css ./
-COPY script.js ./
+COPY .streamlit ./.streamlit
+COPY app.py ./app.py
 COPY audio ./audio
-COPY --from=deps /app/node_modules ./node_modules
 
-EXPOSE 80
+EXPOSE 8501
 
-CMD ["nginx", "-g", "daemon off;"]
+CMD ["streamlit", "run", "app.py", "--server.address=0.0.0.0", "--server.port=8501"]
